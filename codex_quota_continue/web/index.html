@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cqc-token" content="__CQC_TOKEN__">
+  <meta name="cqc-mobile" content="__CQC_MOBILE__">
+  <meta name="color-scheme" content="light">
+  <title>Codex任务续跑工作台</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>续</span></div>
+        <div>
+          <p class="eyebrow">CODEX 任务续跑 · 本地工作台 · <span class="version-badge">v__CQC_VERSION__</span></p>
+          <h1>任务续跑工作台</h1>
+          <p class="hero-copy">额度恢复时，替你把一句「继续」送回正确的对话。</p>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="maker-badge" aria-label="作者 SintingYip">
+          <span class="maker-mark" aria-hidden="true">SY</span>
+          <span class="maker-copy"><small>制作与署名</small><strong>SintingYip</strong></span>
+        </div>
+        <div class="hero-actions">
+          <div id="watcher-pill" class="watcher-pill is-starting">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="watcher-label">正在连接后台</span>
+          </div>
+          <button id="pause-button" class="pause-button" type="button" aria-pressed="false" disabled>
+            <span class="button-icon" aria-hidden="true"></span>
+            <span id="pause-label">暂停自动发送</span>
+          </button>
+          <button id="logout-button" class="logout-button" type="button" hidden>退出手机登录</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="status" hidden></div>
+
+    <aside class="boundary-note" aria-labelledby="boundary-title">
+      <div class="boundary-mark" aria-hidden="true">界</div>
+      <div class="boundary-body">
+        <div class="boundary-heading">
+          <p class="boundary-kicker">使用边界</p>
+          <h2 id="boundary-title">只续跑已有任务，不替你做决定</h2>
+        </div>
+        <p class="boundary-text">
+          本工具只向名单中<strong>已经存在</strong>的本地 Codex 对话发送原样「继续」。它<strong>不会新建任务或对话</strong>，<strong>不会在 Codex 提问时替你选择选项</strong>，也<strong>不会替你点击 Plan 的「是，执行计划」</strong>。遇到提问、审批或计划确认时，仍需你本人在 Codex 中处理。
+        </p>
+        <div class="boundary-tags" aria-label="能力边界摘要">
+          <span>仅续跑已有任务</span>
+          <span>不新建任务</span>
+          <span>不代选选项</span>
+          <span>不确认 Plan</span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section aria-labelledby="quota-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">实时额度</p>
+            <h2 id="quota-heading">现在还剩多少</h2>
+          </div>
+          <p id="quota-observed" class="section-note">等待首次额度快照</p>
+        </div>
+        <div class="quota-grid">
+          <article id="card-five" class="quota-card quota-five">
+            <div class="quota-topline">
+              <div class="quota-name"><span class="quota-glyph">5h</span><h3>5 小时额度</h3></div>
+              <span id="badge-five" class="quota-badge">等待数据</span>
+            </div>
+            <div class="quota-main">
+              <div class="remaining-block">
+                <p class="remaining-label">剩余额度</p>
+                <p class="remaining-value"><span id="remaining-five">—</span><small>%</small></p>
+                <p class="used-line">已用 <strong id="used-five">—</strong>%</p>
+              </div>
+              <div class="reset-block">
+                <p class="reset-label">下次计划重置</p>
+                <p id="reset-five" class="reset-time">等待快照</p>
+                <p id="countdown-five" class="countdown" data-epoch="">尚未获知</p>
+              </div>
+            </div>
+            <div class="meter" aria-hidden="true"><div id="meter-five" class="meter-fill"></div></div>
+            <p class="quota-foot">由 Codex CLI 报告的 5 小时窗口 · 耗尽恢复后才会触发续跑</p>
+          </article>
+
+          <article id="card-weekly" class="quota-card quota-weekly">
+            <div class="quota-topline">
+              <div class="quota-name"><span class="quota-glyph">7d</span><h3>周额度</h3></div>
+              <span id="badge-weekly" class="quota-badge">等待数据</span>
+            </div>
+            <div class="quota-main">
+              <div class="remaining-block">
+                <p class="remaining-label">剩余额度</p>
+                <p class="remaining-value"><span id="remaining-weekly">—</span><small>%</small></p>
+                <p class="used-line">已用 <strong id="used-weekly">—</strong>%</p>
+              </div>
+              <div class="reset-block">
+                <p class="reset-label">下次计划重置</p>
+                <p id="reset-weekly" class="reset-time">等待快照</p>
+                <p id="countdown-weekly" class="countdown" data-epoch="">尚未获知</p>
+              </div>
+            </div>
+            <div class="meter" aria-hidden="true"><div id="meter-weekly" class="meter-fill"></div></div>
+            <p class="quota-foot">由 Codex CLI 报告的周窗口 · 与 5 小时额度同时可用才会触发</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel targets-panel" aria-labelledby="targets-heading">
+        <div class="section-heading panel-heading">
+          <div>
+            <p class="section-kicker">续跑名单</p>
+            <h2 id="targets-heading">自动续跑名单 <span id="target-count" class="count-badge">0</span></h2>
+          </div>
+          <p class="section-note">只向名单中已经存在的本地 Codex 对话发送原样「继续」。</p>
+        </div>
+
+        <form id="add-form" class="add-form" autocomplete="off" novalidate>
+          <div class="field field-uuid">
+            <label for="add-thread">已有 Codex 对话 UUID 或链接</label>
+            <input id="add-thread" name="thread" type="text" spellcheck="false"
+                   placeholder="粘贴已有对话的 codex://threads/… 或 UUID" required disabled>
+          </div>
+          <div class="field field-name">
+            <label for="add-name">中文任务名 <span>可选</span></label>
+            <input id="add-name" name="name" type="text" maxlength="120"
+                   placeholder="留空则读取 Codex 对话标题" disabled>
+          </div>
+          <button id="add-submit" class="add-button" type="submit" disabled>
+            <span aria-hidden="true">＋</span> 添加并启用
+          </button>
+          <p class="add-boundary-hint">仅续跑已有对话 · 不新建任务 · 不代选选项 · 不确认 Plan</p>
+        </form>
+        <p id="codex-availability" class="codex-availability" role="status" hidden>Codex 尚未就绪；安装并登录后会自动恢复添加对话。</p>
+        <p id="add-error" class="form-error" role="alert" hidden></p>
+
+        <div id="target-list" class="target-list" aria-live="polite">
+          <div class="empty-state">正在读取自动续跑名单…</div>
+        </div>
+        <p class="panel-footnote delivery-meaning">「已发送『继续』」只表示消息已送达 Codex，不代表任务已经完成或已获得审批。</p>
+        <p class="panel-footnote">移除只会停止自动发送并保留历史；已经交给 Codex 的排队消息不会被撤回。</p>
+      </section>
+
+      <section class="panel timeline-panel" aria-labelledby="timeline-heading">
+        <div class="section-heading panel-heading">
+          <div>
+            <p class="section-kicker">重置记录</p>
+            <h2 id="timeline-heading">重置时间线</h2>
+          </div>
+          <p class="section-note">“计划重置”来自服务端；只有新快照确认恢复后，才记为已确认重置。</p>
+        </div>
+        <div id="timeline-list" class="timeline-list" aria-live="polite">
+          <div class="empty-state">正在读取重置记录…</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-status">
+        <span>本机 / 家庭 WLAN 内运行 · 不直接修改 Codex 配置、登录凭据或对话数据库 · 无遥测</span>
+        <span id="mobile-access" hidden></span>
+        <span id="footer-updated"></span>
+      </div>
+      <div class="footer-legal">
+        <p class="footer-credit">Codex任务续跑工作台 · <strong>© 2026 SintingYip</strong></p>
+        <p class="footer-rights">MIT License · 使用、修改、再分发或商用请保留作者版权与许可声明。</p>
+        <p class="footer-disclaimer">本工具为本地辅助工具，非 OpenAI 官方产品，与 OpenAI 无隶属或背书关系。</p>
+      </div>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

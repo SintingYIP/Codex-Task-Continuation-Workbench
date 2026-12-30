@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow">
+  <title>手机访问 · Codex任务续跑工作台</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/login.css">
+  <script src="/assets/login.js" defer></script>
+</head>
+<body class="login-screen">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-brand">
+        <div class="brand-mark" aria-hidden="true"><span>续</span></div>
+        <div class="login-brand-copy">
+          <span class="login-kicker">本地工作台 · 手机访问 · v__CQC_VERSION__</span>
+          <span class="login-maker">作者 <strong>SintingYip</strong></span>
+        </div>
+      </div>
+      <h1 id="login-title">任务续跑工作台</h1>
+      <p class="login-copy">这里只对家庭 Wi‑Fi 内的设备开放。请输入电脑上设置的<b>手机访问密码</b>。</p>
+      <form id="login-form" autocomplete="on" novalidate>
+        <label for="mobile-password">手机访问密码</label>
+        <div class="login-input-row">
+          <input id="mobile-password" name="password" type="password"
+                 autocomplete="current-password" autocapitalize="off" autocorrect="off"
+                 spellcheck="false" maxlength="512" placeholder="输入访问密码" required autofocus>
+          <button id="toggle-password" type="button" aria-label="显示密码" aria-pressed="false">显示</button>
+        </div>
+        <button id="login-submit" class="login-submit" type="submit">进入工作台</button>
+        <p id="login-error" class="login-error" role="alert" hidden></p>
+      </form>
+      <div class="login-note">
+        <span class="login-note-dot" aria-hidden="true"></span>
+        <p>未登录的设备看不到对话名称、UUID、额度或历史记录，也不能暂停发送或修改名单。</p>
+      </div>
+    </section>
+    <p class="login-foot">请确认手机与电脑连接同一个家庭 Wi‑Fi。连续输错 5 次会暂时锁定登录。<br>
+      <span class="login-rights">© 2026 SintingYip · MIT License · 请保留版权与许可声明。</span>
+    </p>
+  </main>
+</body>
+</html>
